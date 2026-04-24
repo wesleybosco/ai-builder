@@ -1,0 +1,17 @@
+{
+  "name": "ai-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Builder automation roadmap — Kanban dashboard wired to Notion.",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.15"
+  },
+  "devDependencies": {
+    "vercel": "^52.0.0"
+  }
+}

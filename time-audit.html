@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Time Audit — Wesley Bosco</title>
+<style>
+  :root{
+    --bg:#0b0d10;
+    --panel:#13171c;
+    --panel-2:#181d24;
+    --border:#222a33;
+    --text:#e6edf3;
+    --muted:#8b97a7;
+    --accent:#6aa1ff;
+    --accent-2:#8ee6c1;
+    --warn:#ffb86b;
+    --bad:#ff7a7a;
+    --chip:#1d242d;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;margin:0;padding:0;line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:32px}
+  h1{font-size:34px;margin:0 0 6px;letter-spacing:-0.02em}
+  h2{font-size:22px;margin:44px 0 14px;letter-spacing:-0.01em;border-left:3px solid var(--accent);padding-left:12px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--text);letter-spacing:-0.005em}
+  .sub{color:var(--muted);font-size:14px}
+  .goal{display:inline-block;background:var(--chip);padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent-2);margin-top:10px;border:1px solid var(--border)}
+  .draft{display:inline-block;background:#3b2a00;color:#ffd88a;padding:2px 8px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+  .card.lg{padding:22px 24px}
+  .kpi{font-size:28px;font-weight:600;letter-spacing:-0.01em;margin:2px 0 2px}
+  .kpi.small{font-size:18px}
+  .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  td.num b{color:var(--text);font-weight:500}
+  .bar{height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden;margin-top:4px}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .pill{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--muted);margin-right:6px;margin-bottom:4px}
+  .pill.on{color:var(--accent-2);border-color:#2a4b3d}
+  .pill.warn{color:var(--warn);border-color:#4a3620}
+  .obs{background:var(--panel-2);border-left:3px solid var(--warn);padding:12px 16px;border-radius:0 8px 8px 0;margin:10px 0}
+  .obs strong{color:var(--warn)}
+  .auto{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:14px 0}
+  .auto h3{margin-top:0}
+  .auto .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .auto .row>div{flex:1 1 260px}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;margin-right:6px}
+  .tag.quick{background:#16301f;color:var(--accent-2);border:1px solid #2a4b3d}
+  .tag.med{background:#2a2416;color:var(--warn);border:1px solid #4a3620}
+  .tag.big{background:#2a1a1a;color:var(--bad);border:1px solid #4a2020}
+  .tag.hrs{background:var(--chip);color:var(--text);border:1px solid var(--border)}
+  .gap{color:var(--bad);font-weight:500}
+  .good{color:var(--accent-2);font-weight:500}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+  .note{color:var(--muted);font-size:13px;font-style:italic;margin:6px 0 14px}
+  code{background:var(--chip);padding:1px 6px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="sub">Time Audit</div>
+  <h1>Wesley Bosco</h1>
+  <div class="sub">2026-04-21 &middot; VP, M&amp;A and Strategic Operations &middot; Pando Home Care</div>
+  <div class="goal">#1 goal: grow Pando via acquisitions — deal flow, scorecards, diligence, integrations</div>
+</header>
+
+<!-- ================= TIME OVERVIEW ================= -->
+<h2>How I actually spend my time</h2>
+<p class="note">Window: 14 most recent weekdays (2026-04-01 → 2026-04-21). Work hours filtered to 8:00–18:30 local, weekdays only. Note: your Pando work appears to run primarily through Outlook, Teams, and the native apps — Chrome browser data below is from the <code>[portfolio-co].com</code> profile (portfolio company), not pandohomecare.com.</p>
+
+<div class="grid">
+  <div class="card"><div class="label">Meeting hours (14 wkdays)</div><div class="kpi">42.9h</div><div class="sub">~3.1h/day average workload</div></div>
+  <div class="card"><div class="label">Calendar events scanned</div><div class="kpi">50</div><div class="sub">~3.6 events/weekday</div></div>
+  <div class="card"><div class="label">Emails in 30 days</div><div class="kpi">100+</div><div class="sub">50 sent · 50 received (sampled)</div></div>
+  <div class="card"><div class="label">Teams messages (14 days)</div><div class="kpi">100</div><div class="sub">45 from you · 55 from others</div></div>
+</div>
+
+<h3>Browser — top domains during work hours (Portfolio Co A profile)</h3>
+<div class="card lg">
+<table>
+  <tr><th>Domain</th><th>Visits</th><th>What it's for</th></tr>
+  <tr><td>mail.google.com</td><td class="num"><b>53</b></td><td>Gmail — portfolio-co ops</td></tr>
+  <tr><td>google.com / search.google.com</td><td class="num"><b>67</b></td><td>Search</td></tr>
+  <tr><td>localdata.tools</td><td class="num"><b>23</b></td><td>Local SEO / market data</td></tr>
+  <tr><td>betterproposals.io</td><td class="num"><b>16</b></td><td>Proposal software</td></tr>
+  <tr><td>drive.google.com / docs.google.com</td><td class="num"><b>27</b></td><td>portfolio-co docs</td></tr>
+  <tr><td>adstransparency.google.com / ads.google.com</td><td class="num"><b>20</b></td><td>Ads research &amp; account mgmt</td></tr>
+  <tr><td>zoom.us</td><td class="num"><b>6</b></td><td>External calls</td></tr>
+  <tr><td>gemini.google.com</td><td class="num"><b>3</b></td><td>AI (Google)</td></tr>
+</table>
+</div>
+
+<h3>Browser category mix (work hours, portfolio-co profile)</h3>
+<div class="grid">
+  <div class="card"><div class="label">Other (non-categorized)</div><div class="kpi small">62.1%</div><div class="bar"><div style="width:62.1%"></div></div></div>
+  <div class="card"><div class="label">Comms (mail, meet, zoom)</div><div class="kpi small">25.0%</div><div class="bar"><div style="width:25.0%"></div></div></div>
+  <div class="card"><div class="label">Docs / research</div><div class="kpi small">10.9%</div><div class="bar"><div style="width:10.9%"></div></div></div>
+  <div class="card"><div class="label">AI tools</div><div class="kpi small">1.2%</div><div class="bar"><div style="width:1.2%"></div></div></div>
+  <div class="card"><div class="label">Social (LinkedIn, X, etc.)</div><div class="kpi small">0.8%</div><div class="bar"><div style="width:0.8%"></div></div></div>
+</div>
+<p class="note">Social media is well under the 5% flag threshold — not a time leak.</p>
+
+<h3>Meetings — themes &amp; recurring patterns</h3>
+<div class="card lg">
+<table>
+  <tr><th>Theme (from subjects)</th><th>Signal</th></tr>
+  <tr><td><b>M&amp;A pipeline &amp; deals</b></td><td>Target A Data Room, Target B Under LOI, Pando M&amp;A Opportunity, Sync w/ broker-x &amp; Broker Y, BizBuySell / DealStream inquiries, home-care marketplace</td></tr>
+  <tr><td><b>Marketing / agency coordination</b></td><td>Agency 1, Agency 2, Agency 3, Agency 4, Agency 5 — <strong>5+ agencies</strong> in parallel</td></tr>
+  <tr><td><b>HubSpot / CallRail ops</b></td><td>"Update HubSpot with call categories", "HubSpot attribution review", "CallRail &gt;&gt; HubSpot", "HubSpot workflow"</td></tr>
+  <tr><td><b>WellSky / integrations</b></td><td>"Wellsky implementation" 2x, [care platform] onboarding</td></tr>
+  <tr><td><b>Training / learning</b></td><td>Leland bootcamp 3x, Leland interview series</td></tr>
+  <tr><td><b>Internal cadences</b></td><td>leadership weekly check-in 2x, [internal cadence] // Nick &amp; David 2x, M&amp;A outreach goals 2x</td></tr>
+</table>
+</div>
+<p class="note">Busiest day: <b>2026-04-01 — 7.0 meeting hours</b>. Lightest: 2026-04-13 — 1.2h.</p>
+
+<h3>Email — what's landing &amp; leaving your inbox</h3>
+<div class="grid">
+  <div class="card"><div class="label">Top recipients (you send to)</div>
+    <div>1. [Teammate A] — <b>23</b></div>
+    <div>2. [Portfolio GM] — <b>16</b></div>
+    <div>3. [Co-CEO] — <b>12</b></div>
+    <div>4. Agency 1 — <b>10</b></div>
+    <div>5. Agency 2 — <b>8</b></div>
+    <div>6. Broker X — <b>7</b></div>
+  </div>
+  <div class="card"><div class="label">Top senders (reach you)</div>
+    <div>1. [Teammate A] — <b>9</b></div>
+    <div>2. Portfolio managers — <b>8</b></div>
+    <div>3. Calendly notifications — <b>3</b></div>
+    <div>4. CallRail support / no-reply — <b>3</b></div>
+    <div>5. DocuSign notifications — <b>2</b></div>
+    <div>6. DealStream / BizBuySell inbound — <b>3</b></div>
+  </div>
+  <div class="card"><div class="label">Repeating subject themes</div>
+    <span class="pill">hubspot</span>
+    <span class="pill">callrail</span>
+    <span class="pill">[rate decisions]</span>
+    <span class="pill">pando digital</span>
+    <span class="pill">data room</span>
+    <span class="pill">under LOI</span>
+    <span class="pill">lease decision</span>
+    <span class="pill">testimonial video</span>
+    <span class="pill">agency-4</span>
+    <span class="pill">agency-1</span>
+  </div>
+</div>
+
+<h3>Teams chat — where messaging attention goes</h3>
+<div class="card lg">
+<table>
+  <tr><th>Person</th><th>Messages</th><th>Pattern</th></tr>
+  <tr><td>[M&A peer]</td><td class="num"><b>34</b></td><td>M&amp;A benchmarking / ops intel — WellSky, billing/AR headcount, custom integrations, diligence reads</td></tr>
+  <tr><td>[Co-CEO] (Co-CEO)</td><td class="num"><b>16</b></td><td>Strategic / deal-level threads</td></tr>
+  <tr><td>[Execution partner]</td><td class="num"><b>5</b></td><td>Execution partner (heavy on email instead — 23 emails from you)</td></tr>
+</table>
+</div>
+<p class="note">Dominant Teams themes: <span class="pill">wellsky</span> <span class="pill">overtime</span> <span class="pill">reports</span> <span class="pill">docusign</span> <span class="pill">extract / trunc (SQL?)</span> — consistent with M&amp;A diligence benchmarking.</p>
+
+<!-- ================= DIAGNOSTICS ================= -->
+<h2>Key diagnostics</h2>
+
+<div class="grid">
+  <div class="card">
+    <div class="label">Meeting load vs. deep work</div>
+    <div class="kpi">~30%</div>
+    <div class="sub">42.9h meetings / 147h workweek capacity (10.5h × 14 wkdays)</div>
+  </div>
+  <div class="card">
+    <div class="label">Context switching proxy</div>
+    <div class="kpi">3.6<span style="font-size:16px;color:var(--muted)"> events/day</span></div>
+    <div class="sub">Calendar-based. Windows Activity History was sparse (telemetry-only).</div>
+  </div>
+  <div class="card">
+    <div class="label">Reactive vs. proactive</div>
+    <div class="kpi">~55 / 45</div>
+    <div class="sub">Slightly reactive: 55 inbound Teams msgs vs 45 outbound; 50/50 sent/received email sample</div>
+  </div>
+  <div class="card">
+    <div class="label">Agencies to coordinate</div>
+    <div class="kpi">5+</div>
+    <div class="sub">Agency 1, Agency 2, Agency 3, Agency 4, Agency 5</div>
+  </div>
+</div>
+
+<h3>Top 3 time drains — named specifically</h3>
+<ol>
+  <li><b>Marketing agency coordination.</b> 18+ outbound emails and multiple calendar events across Agency 1, Agency 2, Agency 3, Agency 4, and Agency 5 in the last 3 weeks. You're the connective tissue for all 5 vendors.</li>
+  <li><b>HubSpot / CallRail data hygiene.</b> Subjects include "Update HubSpot with call categories", "HubSpot attribution review", "CallRail &gt;&gt; HubSpot", "HubSpot workflow" — repeated manual CRM cleanup work showing up on your calendar.</li>
+  <li><b>Portfolio Co A operational decisions flowing up to you.</b> 16 emails to [Portfolio GM], threads on [rate decisions], [office lease decision], Rates review — portfolio-company ops decisions you're still the last step on.</li>
+</ol>
+
+<!-- ================= GOAL ALIGNMENT ================= -->
+<h2>Goal alignment</h2>
+
+<div class="auto">
+  <h3>Goal 1 — Grow Pando via acquisitions <span class="good">(strong signal)</span></h3>
+  <p>Heavy presence in the data: Target A data room, Target B under LOI, Broker X broker threads, Broker Y, DealStream + BizBuySell inbound, recurring "M&amp;A outreach goals" block. [M&A peer] Teams thread is pure M&amp;A benchmarking. <b>This is where your calendar and inbox actually live.</b></p>
+</div>
+
+<div class="auto">
+  <h3>Goal 2 — Build internal tools (seller portal) <span class="gap">(near-zero signal)</span></h3>
+  <p><b>No calendar events, no emails, no Teams threads in the last 3 weeks mention the seller portal.</b> This is the biggest gap between stated priority and actual time. Either the work is happening invisibly inside Claude Code sessions (possible) or it's getting crowded out. Worth confirming.</p>
+</div>
+
+<div class="auto">
+  <h3>Goal 3 — Operational excellence <span class="good">(partial signal)</span></h3>
+  <p>Present: WellSky implementation (2 calendar events), HubSpot/CallRail workflow cleanup, leadership weekly check-in, internal cadence reviews. The recurring manual HubSpot work is itself the target for improvement.</p>
+</div>
+
+<!-- ================= AUTOMATION OPPORTUNITIES ================= -->
+<h2>Automation opportunities <span class="draft">Draft</span></h2>
+<p class="note">Ranked by impact = hours reclaimed × tie to your #1 goal (M&amp;A growth).</p>
+
+<div class="auto">
+  <h3>1. Deal pipeline digest — every Monday, one page <span class="tag med">Medium lift</span> <span class="tag hrs">~3 hrs/wk</span></h3>
+  <p><b>Outcome:</b> Monday morning, a one-page digest tells you what moved in the M&amp;A pipeline, what's new from brokers, what's stalled and needs a nudge.</p>
+  <div class="row">
+    <div><div class="label">Today</div>You're manually scanning DealStream, BizBuySell, Broker X, home-care marketplace, Broker Y inbound plus your HubSpot deals. Inbound deal listings arrive in ~3 emails/week — each gets an ad-hoc triage.</div>
+    <div><div class="label">Automated version</div>Scheduled agent reads Outlook + HubSpot, matches new listings against your criteria (geography, revenue, margin), flags deals that haven't advanced in N days, writes digest as Word doc in SharePoint every Monday 6am.</div>
+  </div>
+</div>
+
+<div class="auto">
+  <h3>2. Agency weekly roll-up — stop being the telephone switchboard <span class="tag med">Medium lift</span> <span class="tag hrs">~2.5 hrs/wk</span></h3>
+  <p><b>Outcome:</b> You see one consolidated weekly report of what all 5 marketing agencies did, spent, and need from you — instead of 18+ individual threads.</p>
+  <div class="row">
+    <div><div class="label">Today</div>Parallel threads with Agency 1, Agency 2, Agency 3, Agency 4, Agency 5. Each sends updates, questions, proposals on different cadences. You context-switch between them.</div>
+    <div><div class="label">Automated version</div>Agent scans your inbox for agency threads, summarizes by agency (delivered / spent / blockers / decisions needed), surfaces things waiting on you, drafts acknowledgement replies for the no-decision stuff.</div>
+  </div>
+</div>
+
+<div class="auto">
+  <h3>3. LOI → data-room assembly <span class="tag med">Medium lift</span> <span class="tag hrs">~3–4 hrs/deal</span></h3>
+  <p><b>Outcome:</b> When a deal moves to LOI, the data-room folder builds itself — templates, financial requests, WellSky exports, scorecard.</p>
+  <div class="row">
+    <div><div class="label">Today</div>Target A + Portfolio Co A data room threads show manual folder prep and email back-and-forth with sellers for docs. Repeated for every deal.</div>
+    <div><div class="label">Automated version</div>Trigger: HubSpot stage = "LOI signed". Agent creates SharePoint folder from template, drafts seller request email (approval required before send), kicks off <code>deal-scorecard</code> skill, preps financial model shell. Builds on your existing skill.</div>
+  </div>
+</div>
+
+<div class="auto">
+  <h3>4. HubSpot call categorization — auto from transcripts <span class="tag quick">Quick win</span> <span class="tag hrs">~1.5 hrs/wk</span></h3>
+  <p><b>Outcome:</b> Calls auto-categorize in HubSpot when they sync. The calendar block "Update HubSpot with call categories" goes away.</p>
+  <div class="row">
+    <div><div class="label">Today</div>A recurring manual HubSpot cleanup block on your calendar. CallRail pushes calls; someone (you) hand-categorizes them.</div>
+    <div><div class="label">Automated version</div>CallRail webhook → agent reads transcript or call metadata → classifies (qualified lead / referral / vendor / other) using your own rubric → writes category back to HubSpot via API. Uses existing HubSpot + CallRail connections.</div>
+  </div>
+</div>
+
+<div class="auto">
+  <h3>5. Portfolio Co A ops decisions → rubric, not escalation <span class="tag big">Big build</span> <span class="tag hrs">~2 hrs/wk</span></h3>
+  <p><b>Outcome:</b> portfolio managers make rates, lease, and staffing calls directly using a clear rubric. You only see true exceptions.</p>
+  <div class="row">
+    <div><div class="label">Today</div>16 emails to [Portfolio GM] + 8 inbound from portfolio staff in 30 days on [rate decisions], [office lease decision], Rates Review. You're the last step on portfolio-company operating decisions.</div>
+    <div><div class="label">Automated version</div>Document the decision rubric once (rates tiers, lease $/ft thresholds, approval thresholds), encode it as a skill. portfolio managers submit via a form → agent routes: auto-approve / auto-reply with reasoning / escalate to you. Org change + tool build.</div>
+  </div>
+</div>
+
+<div class="auto">
+  <h3>6. Seller-portal work appears on the calendar <span class="tag quick">Quick win</span> <span class="tag hrs">reclaims focus, not hours</span></h3>
+  <p><b>Outcome:</b> Goal #2 actually shows up in your week. Zero meta-automation — just a standing 3–4h block protected from meetings, with a defined outcome per block (ship one thing).</p>
+  <div class="row">
+    <div><div class="label">Today</div>Seller portal has zero signal in calendar, email, or Teams for 3+ weeks. Either invisible or crowded out.</div>
+    <div><div class="label">Automated version</div>Recurring Tue/Thu 8–11am hold titled "Seller portal — ship [one thing]". Pre-meeting agent posts this week's goal in the invite body (reads your repo activity + last session notes).</div>
+  </div>
+</div>
+
+<!-- ================= SOURCES ================= -->
+<h2>Data sources</h2>
+<div class="card lg">
+<table>
+  <tr><th>Source</th><th>Window</th><th>Records</th><th>Notes</th></tr>
+  <tr><td>Outlook Calendar</td><td>2026-04-01 → 2026-04-21 (14 weekdays)</td><td>50 events</td><td>Attendees omitted by search API — categorization done via subjects</td></tr>
+  <tr><td>Outlook Email (Sent)</td><td>2026-03-22 → 2026-04-21</td><td>50 msgs</td><td></td></tr>
+  <tr><td>Outlook Email (Inbox)</td><td>2026-03-22 → 2026-04-21</td><td>50 msgs</td><td></td></tr>
+  <tr><td>Teams chat</td><td>2026-04-07 → 2026-04-21</td><td>100 msgs</td><td></td></tr>
+  <tr><td>Chrome history — portfolio-co profile</td><td>2026-04-01 → 2026-04-21</td><td>248 work-hour visits</td><td>No pandohomecare.com browser profile exists; main Pando work runs through native Outlook / Teams / apps</td></tr>
+  <tr><td>Windows Activity History</td><td>2026-04-02 → 2026-04-21</td><td>60 rows (limited)</td><td><b>Flagged:</b> Windows 11 ActivityCache captures telemetry only — not foreground app usage. Not usable for app-time breakdown. Screen Time equivalent does not exist on Windows 11.</td></tr>
+  <tr><td>CLAUDE.md</td><td>current</td><td>—</td><td>Used for goal alignment lens</td></tr>
+</table>
+</div>
+
+<footer>
+Time Audit — 2026-04-21 &middot; Part of my AI Builder Automation Portfolio
+</footer>
+
+</div>
+</body>
+</html>

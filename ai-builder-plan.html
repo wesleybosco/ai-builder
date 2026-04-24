@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Builder Plan — Wesley Bosco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2D5F3E;
+    --green-soft:#3c7d52;
+    --coral:#F4845F;
+    --coral-soft:#f7a488;
+    --bg:#F5F5F0;
+    --panel:#ffffff;
+    --ink:#1A1A1A;
+    --muted:#6b6f6a;
+    --line:#e1e1d8;
+    --chip:#eeeee6;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;margin:0;padding:0;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:56px 28px 80px}
+  header{border-bottom:2px solid var(--green);padding-bottom:24px;margin-bottom:40px}
+  h1,h2,h3,.brand{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-0.01em;color:var(--green)}
+  h1{font-size:40px;margin:4px 0 10px;line-height:1.1}
+  h2{font-size:26px;margin:56px 0 18px;padding-left:14px;border-left:4px solid var(--coral)}
+  h3{font-size:18px;margin:0 0 6px;color:var(--green);font-weight:700}
+  .eyebrow{color:var(--coral);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+  .sub{color:var(--muted);font-size:14px}
+  .goal{display:inline-block;background:var(--green);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;margin-top:12px;font-weight:500}
+  .lede{font-size:16px;color:var(--ink);max-width:70ch;margin:6px 0 0}
+
+  .learnings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0 8px}
+  .learn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .learn .num{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--coral);font-size:28px;line-height:1}
+  .learn p{margin:8px 0 0;font-size:14.5px}
+  .learn strong{color:var(--green)}
+  .toolbar{margin-top:18px}
+  .btn{display:inline-block;background:var(--coral);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;transition:background .15s}
+  .btn:hover{background:#e5764f}
+  .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+  .btn.ghost:hover{background:var(--green);color:#fff}
+
+  .auto{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:20px 24px;margin:14px 0;transition:border-color .15s, transform .15s}
+  .auto:hover{border-left-color:var(--coral)}
+  .auto .rank{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--coral);font-size:14px;letter-spacing:.08em}
+  .auto h3{margin-top:4px}
+  .outcome{font-size:15px;margin:8px 0 10px;color:var(--ink)}
+  .outcome b{color:var(--green)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+  .row .block{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:4px;font-family:'Montserrat',sans-serif}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;font-family:'Montserrat',sans-serif;letter-spacing:.04em}
+  .tag.quick{background:#dff0e4;color:var(--green);border:1px solid #b9d9c1}
+  .tag.med{background:#fde4d7;color:#b84a24;border:1px solid #f6c1a5}
+  .tag.big{background:#f7dcd2;color:#8a3316;border:1px solid #e9b098}
+  .tag.hrs{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+  .tag.status{background:#fff;color:var(--muted);border:1px dashed #c7c7bd}
+
+  .sprints{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:6px}
+  .sprint{background:#ededE4;border:1px dashed #c7c7bd;border-radius:10px;padding:18px 20px;color:#7a7d75}
+  .sprint .tag-sprint{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--muted);font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;padding:3px 9px;border-radius:4px;letter-spacing:.1em}
+  .sprint h3{color:#7a7d75;margin:10px 0 4px;font-size:16px}
+  .sprint .coming{font-style:italic;font-size:13px;margin-top:6px}
+
+  footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+  @media (max-width:640px){
+    .row{grid-template-columns:1fr}
+    h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">AI Builder Plan</div>
+  <h1>Wesley Bosco</h1>
+  <div class="sub">2026-04-24 &middot; VP, M&amp;A and Strategic Operations &middot; Pando Home Care</div>
+  <div class="goal">#1 goal: grow Pando via acquisitions — deal flow, scorecards, diligence, integrations</div>
+  <p class="lede">A working plan to reclaim hours from the time audit and aim them at M&amp;A growth. Six automations, ranked by hours-reclaimed × goal alignment, plus placeholders for the rest of the sprints.</p>
+</header>
+
+<!-- ========== TIME SUMMARY ========== -->
+<h2>What the audit told me</h2>
+<div class="learnings">
+  <div class="learn">
+    <div class="num">01</div>
+    <p><strong>Goal #2 is invisible.</strong> Zero calendar, email, or Teams signal on the seller portal in 3 weeks. Biggest gap between stated priority and where my time actually goes.</p>
+  </div>
+  <div class="learn">
+    <div class="num">02</div>
+    <p><strong>I'm the switchboard for 5 marketing agencies.</strong> 18+ outbound threads across Agency 1, Agency 2, Agency 3, Agency 4, Agency 5. That coordination cost is hiding under "normal work."</p>
+  </div>
+  <div class="learn">
+    <div class="num">03</div>
+    <p><strong>M&amp;A is where I live — but the repeatable parts aren't automated.</strong> Deal pipeline review, data-room assembly, and seller email back-and-forth are manual and happen on every deal.</p>
+  </div>
+</div>
+<div class="toolbar">
+  <a class="btn" href="time-audit.html">Full Time Audit →</a>
+</div>
+
+<!-- ========== WHAT I'M BUILDING ========== -->
+<h2>What I'm building</h2>
+<p class="sub" style="margin-top:-6px">Ranked by impact = hours reclaimed × alignment with #1 goal (M&amp;A growth). Highest first.</p>
+
+<div class="auto">
+  <div class="rank">01 · HIGHEST IMPACT</div>
+  <h3>LOI → data-room assembly</h3>
+  <p class="outcome"><b>Outcome:</b> When a deal moves to LOI, the data-room folder builds itself — templates, seller requests, WellSky exports, and the scorecard all prepped before I touch it.</p>
+  <div class="row">
+    <div class="block"><div class="label">Today</div>Target A + Portfolio Co A data-room threads show manual folder prep and email back-and-forth with sellers for docs. Repeated every deal.</div>
+    <div class="block"><div class="label">Automated version</div>Trigger: HubSpot stage = "LOI signed". Agent creates SharePoint folder from template, drafts seller request email (I approve before send), fires the <code>deal-scorecard</code> skill, preps the financial model shell.</div>
+  </div>
+  <div class="meta">
+    <span class="tag med">Medium lift</span>
+    <span class="tag hrs">~3–4 hrs per deal</span>
+    <span class="tag status">Status: Not started</span>
+  </div>
+</div>
+
+<div class="auto">
+  <div class="rank">02 · HIGH IMPACT</div>
+  <h3>Monday deal-pipeline digest</h3>
+  <p class="outcome"><b>Outcome:</b> Every Monday 6am, one page tells me what moved in the M&amp;A pipeline, what's new from brokers, and what's stalled and needs a nudge.</p>
+  <div class="row">
+    <div class="block"><div class="label">Today</div>Manual scanning of DealStream, BizBuySell, Broker X, home-care marketplace, Broker Y inbound plus HubSpot deals. ~3 new listings/week, each ad-hoc triaged.</div>
+    <div class="block"><div class="label">Automated version</div>Scheduled agent reads Outlook + HubSpot, matches new listings against my criteria (geography, revenue, margin), flags deals stalled &gt;N days, writes the digest as a Word doc in SharePoint.</div>
+  </div>
+  <div class="meta">
+    <span class="tag med">Medium lift</span>
+    <span class="tag hrs">~3 hrs/week</span>
+    <span class="tag status">Status: Not started</span>
+  </div>
+</div>
+
+<div class="auto">
+  <div class="rank">03 · HIGH IMPACT (fixes Goal #2 gap)</div>
+  <h3>Seller-portal work shows up on the calendar</h3>
+  <p class="outcome"><b>Outcome:</b> Goal #2 actually appears in my week. A standing 3–4h block, meeting-protected, with a defined "ship one thing" outcome per session.</p>
+  <div class="row">
+    <div class="block"><div class="label">Today</div>Seller portal has zero signal in calendar, email, or Teams for 3+ weeks. Either invisible or crowded out by everything else.</div>
+    <div class="block"><div class="label">Automated version</div>Recurring Tue/Thu 8–11am hold titled "Seller portal — ship [one thing]". Pre-meeting agent reads repo activity + last session notes and posts this week's goal in the invite body.</div>
+  </div>
+  <div class="meta">
+    <span class="tag quick">Quick win</span>
+    <span class="tag hrs">Reclaims focus, not hours</span>
+    <span class="tag status">Status: Not started</span>
+  </div>
+</div>
+
+<div class="auto">
+  <div class="rank">04 · MEDIUM IMPACT</div>
+  <h3>Agency weekly roll-up — stop being the switchboard</h3>
+  <p class="outcome"><b>Outcome:</b> One consolidated weekly report of what all 5 marketing agencies did, spent, and need from me — instead of 18+ parallel threads.</p>
+  <div class="row">
+    <div class="block"><div class="label">Today</div>Parallel threads with Agency 1, Agency 2, Agency 3, Agency 4, Agency 5. Different cadences, different questions, constant context switching.</div>
+    <div class="block"><div class="label">Automated version</div>Agent scans inbox for agency threads, summarizes by agency (delivered / spent / blockers / decisions needed), surfaces things waiting on me, drafts acknowledgement replies for no-decision items.</div>
+  </div>
+  <div class="meta">
+    <span class="tag med">Medium lift</span>
+    <span class="tag hrs">~2.5 hrs/week</span>
+    <span class="tag status">Status: Not started</span>
+  </div>
+</div>
+
+<div class="auto">
+  <div class="rank">05 · MEDIUM IMPACT</div>
+  <h3>Portfolio Co A ops decisions → rubric, not escalation</h3>
+  <p class="outcome"><b>Outcome:</b> portfolio managers make rates, lease, and staffing calls directly from a clear rubric. I only see true exceptions.</p>
+  <div class="row">
+    <div class="block"><div class="label">Today</div>16 emails to [Portfolio GM] + 8 inbound from portfolio staff in 30 days — [rate decisions], [office lease], Rates Review. I'm the last step on portfolio-company operating decisions.</div>
+    <div class="block"><div class="label">Automated version</div>Document the decision rubric once (rates tiers, lease $/ft thresholds, approval limits), encode it as a skill. portfolio managers submit via form → agent routes: auto-approve / auto-reply with reasoning / escalate to me.</div>
+  </div>
+  <div class="meta">
+    <span class="tag big">Big build</span>
+    <span class="tag hrs">~2 hrs/week</span>
+    <span class="tag status">Status: Not started</span>
+  </div>
+</div>
+
+<div class="auto">
+  <div class="rank">06 · QUICK WIN</div>
+  <h3>HubSpot call categorization — auto from transcripts</h3>
+  <p class="outcome"><b>Outcome:</b> Calls auto-categorize in HubSpot when they sync. The recurring "Update HubSpot with call categories" calendar block disappears.</p>
+  <div class="row">
+    <div class="block"><div class="label">Today</div>A recurring manual HubSpot cleanup block on my calendar. CallRail pushes calls; someone (me) hand-categorizes them.</div>
+    <div class="block"><div class="label">Automated version</div>CallRail webhook → agent reads transcript/metadata → classifies (qualified lead / referral / vendor / other) using my rubric → writes category back to HubSpot via API. Uses existing connections.</div>
+  </div>
+  <div class="meta">
+    <span class="tag quick">Quick win</span>
+    <span class="tag hrs">~1.5 hrs/week</span>
+    <span class="tag status">Status: Not started</span>
+  </div>
+</div>
+
+<!-- ========== MY SYSTEM ========== -->
+<h2>My system — what comes next</h2>
+<p class="sub" style="margin-top:-6px">The rest of the Leland 2 sprint series. Each slot fills in as I ship.</p>
+<div class="sprints">
+  <div class="sprint">
+    <span class="tag-sprint">S2</span>
+    <h3>Deployed website + data collection tool</h3>
+    <div class="coming">Coming in Sprint 2</div>
+  </div>
+  <div class="sprint">
+    <span class="tag-sprint">S3</span>
+    <h3>Automated n8n or Claude Routines workflow</h3>
+    <div class="coming">Coming in Sprint 3</div>
+  </div>
+  <div class="sprint">
+    <span class="tag-sprint">S4</span>
+    <h3>Knowledge wiki context system</h3>
+    <div class="coming">Coming in Sprint 4</div>
+  </div>
+  <div class="sprint">
+    <span class="tag-sprint">S5</span>
+    <h3>Custom agentic workflow</h3>
+    <div class="coming">Coming in Sprint 5</div>
+  </div>
+  <div class="sprint">
+    <span class="tag-sprint">S6</span>
+    <h3>Eval system — tested and documented</h3>
+    <div class="coming">Coming in Sprint 6</div>
+  </div>
+</div>
+
+<footer>
+  AI Builder Automation Portfolio — 2026-04-24 &middot; Built in L2
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Builder Dashboard — Wesley Bosco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2D5F3E;
+    --green-soft:#3c7d52;
+    --coral:#F4845F;
+    --coral-soft:#f7a488;
+    --bg:#F5F5F0;
+    --panel:#ffffff;
+    --ink:#1A1A1A;
+    --muted:#6b6f6a;
+    --line:#e1e1d8;
+    --chip:#eeeee6;
+    --grey-col:#ededE4;
+    --grey-col-head:#dedcd1;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;margin:0;padding:0;line-height:1.55}
+  .wrap{max-width:1400px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:2px solid var(--green);padding-bottom:22px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+  h1{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--green);font-size:34px;margin:4px 0 6px;letter-spacing:-0.01em;line-height:1.1}
+  .eyebrow{color:var(--coral);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+  .sub{color:var(--muted);font-size:14px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--coral);color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s}
+  .btn:hover{background:#e5764f}
+  .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+  .btn.ghost:hover{background:var(--green);color:#fff}
+
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:420px;display:flex;flex-direction:column}
+  .col.muted{background:var(--grey-col);border:1px dashed #c7c7bd}
+  .col-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px;border-bottom:2px solid var(--green);margin-bottom:12px}
+  .col.muted .col-head{border-bottom:2px dashed #a9a9a0}
+  .col-title{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--green);font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+  .col.muted .col-title{color:#7a7d75}
+  .count{font-family:'Montserrat',sans-serif;font-weight:700;background:var(--chip);color:var(--ink);font-size:12px;padding:2px 9px;border-radius:999px;min-width:22px;text-align:center}
+  .col.muted .count{background:#fff;color:#7a7d75}
+  .col-hint{font-size:11px;color:var(--muted);font-style:italic;margin:-6px 4px 10px}
+
+  .drop{flex:1;display:flex;flex-direction:column;gap:10px;min-height:80px;padding:4px 2px;border-radius:8px;transition:background .15s}
+  .drop.over{background:rgba(244,132,95,0.08);outline:2px dashed var(--coral);outline-offset:-4px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:12px 14px;cursor:grab;user-select:none;transition:box-shadow .15s,transform .15s,border-left-color .15s}
+  .col.muted .card{background:#fafaf5;border-left-color:#a9a9a0}
+  .card:hover{box-shadow:0 4px 14px rgba(45,95,62,0.1);border-left-color:var(--coral)}
+  .card.dragging{opacity:.4;cursor:grabbing}
+  .card h3{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--green);font-size:14px;margin:0 0 4px;line-height:1.25}
+  .col.muted .card h3{color:#5c5f58}
+  .card p{margin:0 0 10px;font-size:12.5px;color:var(--ink);line-height:1.45}
+  .col.muted .card p{color:#6b6f6a}
+  .card .foot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .pri{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+  .pri.high{background:#fde4d7;color:#b84a24;border:1px solid #f6c1a5}
+  .pri.medium{background:#fff3e0;color:#a65d1a;border:1px solid #f5d4a8}
+  .pri.low{background:#dff0e4;color:var(--green);border:1px solid #b9d9c1}
+  .handle{color:#c7c7bd;font-size:14px;line-height:1}
+  .spec-btn{background:transparent;border:none;color:var(--coral);font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:3px 0;text-decoration:none}
+  .spec-btn:hover{color:#e5764f;text-decoration:underline}
+  .spec-btn.has{color:var(--green)}
+  .spec-btn.has:hover{color:var(--green-soft)}
+
+  .modal-backdrop{position:fixed;inset:0;background:rgba(26,26,26,0.55);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:60px 20px 20px;z-index:100;overflow-y:auto}
+  .modal-backdrop.open{display:flex}
+  .modal{background:var(--panel);border-radius:12px;max-width:720px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.25);border:1px solid var(--line);overflow:hidden}
+  .modal-head{padding:20px 24px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .modal-head h2{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--green);font-size:20px;margin:0 0 6px;padding:0;border:none;letter-spacing:-0.01em}
+  .modal-head .modal-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .modal-head .desc{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+  .modal-close{background:transparent;border:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1;padding:0 4px}
+  .modal-close:hover{color:var(--ink)}
+  .modal-body{padding:18px 24px 20px}
+  .modal-body label{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .modal-body textarea{width:100%;min-height:320px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;line-height:1.55;color:var(--ink);background:var(--bg);resize:vertical}
+  .modal-body textarea:focus{outline:none;border-color:var(--coral);background:#fff}
+  .modal-actions{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 18px;border-top:1px solid var(--line);background:var(--bg);gap:10px;flex-wrap:wrap}
+  .modal-hint{font-size:12px;color:var(--muted);font-style:italic}
+  .saved-flash{display:none;color:var(--green);font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .saved-flash.show{display:inline}
+
+  .add-form{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0 0;display:none}
+  .add-form.open{display:block}
+  .add-form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  .add-form input,.add-form select,.add-form textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:'Inter',sans-serif;font-size:13px;background:#fff;color:var(--ink)}
+  .add-form label{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .add-form .actions{display:flex;gap:8px;margin-top:8px}
+
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:1000px){.board{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Automation Roadmap · Kanban</div>
+    <h1>AI Builder Dashboard</h1>
+    <div class="sub">Wesley Bosco &middot; 2026-04-24 &middot; #1 goal: grow Pando via acquisitions</div>
+  </div>
+  <div class="toolbar">
+    <a class="btn ghost" href="ai-builder-plan.html">← Full Plan</a>
+    <span id="sync-status" class="sub" style="align-self:center;font-size:12px"></span>
+    <button class="btn ghost" id="refreshBtn" title="Re-fetch from Notion">Refresh</button>
+  </div>
+</header>
+
+<div class="board" id="board">
+  <div class="col muted" data-col="suggested">
+    <div class="col-head"><div class="col-title">Suggested</div><div class="count" id="c-suggested">0</div></div>
+    <div class="col-hint">Ideas from others land here</div>
+    <div class="drop" data-col="suggested" id="drop-suggested"></div>
+  </div>
+  <div class="col" data-col="todo">
+    <div class="col-head"><div class="col-title">To Build</div><div class="count" id="c-todo">0</div></div>
+    <div class="drop" data-col="todo" id="drop-todo"></div>
+  </div>
+  <div class="col" data-col="progress">
+    <div class="col-head"><div class="col-title">In Progress</div><div class="count" id="c-progress">0</div></div>
+    <div class="drop" data-col="progress" id="drop-progress"></div>
+  </div>
+  <div class="col" data-col="done">
+    <div class="col-head"><div class="col-title">Done</div><div class="count" id="c-done">0</div></div>
+    <div class="drop" data-col="done" id="drop-done"></div>
+  </div>
+</div>
+
+<footer>
+  AI Builder Automation Portfolio — 2026-04-24 &middot; Built in L2
+</footer>
+
+</div>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div style="flex:1">
+        <div class="modal-meta">
+          <span class="pri" id="modal-priority">—</span>
+          <span class="pri" id="modal-status" style="background:var(--chip);color:var(--ink);border:1px solid var(--line)">—</span>
+        </div>
+        <h2 id="modal-title" style="margin-top:10px">—</h2>
+        <p class="desc" id="modal-desc">—</p>
+      </div>
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <label for="modal-spec">Project Spec</label>
+      <textarea id="modal-spec" readonly placeholder="No spec yet. Click 'Edit in Notion' to add one — it'll show up here on next refresh."></textarea>
+    </div>
+    <div class="modal-actions">
+      <span class="modal-hint">Notion is the source of truth. Edit the spec there — changes appear here on refresh.</span>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn ghost" id="modal-cancel">Close</button>
+        <a class="btn" id="modal-notion" href="#" target="_blank" rel="noopener">Edit in Notion ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = '/api/roadmap';
+  const state = { cards: [] };
+  const syncEl = document.getElementById('sync-status');
+
+  function setSync(msg, cls){
+    if (!syncEl) return;
+    syncEl.textContent = msg || '';
+    syncEl.style.color = cls === 'err' ? '#b84a24' : cls === 'ok' ? 'var(--green)' : 'var(--muted)';
+  }
+
+  async function loadCards(){
+    setSync('Loading from Notion…');
+    try {
+      const r = await fetch(API_URL, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      state.cards = data.cards || [];
+      render();
+      setSync(`Synced · ${state.cards.length} cards`, 'ok');
+      setTimeout(() => setSync(''), 2000);
+    } catch (e) {
+      console.error(e);
+      setSync('Failed to load from Notion — ' + e.message, 'err');
+    }
+  }
+
+  async function patchCardColumn(id, col){
+    setSync('Saving…');
+    try {
+      const r = await fetch(API_URL, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, col }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.error || ('HTTP ' + r.status));
+      }
+      setSync('Saved to Notion', 'ok');
+      setTimeout(() => setSync(''), 1500);
+      return true;
+    } catch (e) {
+      console.error(e);
+      setSync('Save failed — ' + e.message, 'err');
+      return false;
+    }
+  }
+
+  function render(){
+    ['suggested','todo','progress','done'].forEach(c => {
+      const drop = document.getElementById('drop-' + c);
+      drop.innerHTML = '';
+    });
+    const counts = { suggested:0, todo:0, progress:0, done:0 };
+    state.cards.forEach(card => {
+      const el = makeCard(card);
+      const drop = document.getElementById('drop-' + card.col);
+      if (drop) {
+        drop.appendChild(el);
+        counts[card.col]++;
+      }
+    });
+    Object.keys(counts).forEach(k => {
+      document.getElementById('c-' + k).textContent = counts[k];
+    });
+  }
+
+  function makeCard(card){
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.draggable = true;
+    el.dataset.id = card.id;
+    const pri = (card.priority || 'Medium').toLowerCase();
+    const hasSpec = !!(card.spec && card.spec.trim());
+    const specLabel = hasSpec ? 'View spec →' : '+ Add spec';
+    el.innerHTML = `
+      <h3>${escapeHtml(card.name)}</h3>
+      <p>${escapeHtml(card.desc)}</p>
+      <div class="foot">
+        <span class="pri ${pri}">${escapeHtml(card.priority)}</span>
+        <button class="spec-btn ${hasSpec ? 'has' : ''}" data-spec-id="${card.id}" title="Open project spec">${specLabel}</button>
+      </div>
+    `;
+    el.addEventListener('dragstart', onDragStart);
+    el.addEventListener('dragend', onDragEnd);
+    el.querySelector('.spec-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(card.id);
+    });
+    el.querySelector('.spec-btn').addEventListener('mousedown', (e) => e.stopPropagation());
+    return el;
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  let dragId = null;
+  function onDragStart(e){
+    dragId = e.currentTarget.dataset.id;
+    e.currentTarget.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', dragId); } catch(err){}
+  }
+  function onDragEnd(e){
+    e.currentTarget.classList.remove('dragging');
+    document.querySelectorAll('.drop.over').forEach(d => d.classList.remove('over'));
+    dragId = null;
+  }
+
+  document.querySelectorAll('.drop').forEach(drop => {
+    drop.addEventListener('dragover', e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      drop.classList.add('over');
+    });
+    drop.addEventListener('dragleave', e => {
+      if (e.target === drop) drop.classList.remove('over');
+    });
+    drop.addEventListener('drop', async e => {
+      e.preventDefault();
+      drop.classList.remove('over');
+      const id = dragId || e.dataTransfer.getData('text/plain');
+      if (!id) return;
+      const card = state.cards.find(c => c.id === id);
+      if (!card) return;
+      const newCol = drop.dataset.col;
+      if (card.col === newCol) return;
+      const prevCol = card.col;
+      card.col = newCol;
+      render();
+      const ok = await patchCardColumn(id, newCol);
+      if (!ok) {
+        card.col = prevCol;
+        render();
+      }
+    });
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', loadCards);
+
+  // ===== Spec modal =====
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalPriority = document.getElementById('modal-priority');
+  const modalStatus = document.getElementById('modal-status');
+  const modalSpec = document.getElementById('modal-spec');
+  const modalNotion = document.getElementById('modal-notion');
+  let activeCardId = null;
+  const COL_LABEL = { suggested:'Suggested', todo:'To Build', progress:'In Progress', done:'Done' };
+
+  function openModal(id){
+    const card = state.cards.find(c => c.id === id);
+    if (!card) return;
+    activeCardId = id;
+    modalTitle.textContent = card.name;
+    modalDesc.textContent = card.desc || '';
+    modalPriority.textContent = card.priority || 'Medium';
+    modalPriority.className = 'pri ' + (card.priority || 'Medium').toLowerCase();
+    modalStatus.textContent = COL_LABEL[card.col] || card.col;
+    modalSpec.value = card.spec || '';
+    modalNotion.href = card.notionUrl || ('https://www.notion.so/' + String(id).replace(/-/g, ''));
+    modal.classList.add('open');
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    activeCardId = null;
+  }
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  loadCards();
+</script>
+</body>
+</html>
